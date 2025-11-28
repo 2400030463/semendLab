@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course List Drag & Drop</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+    ul {
+        list-style: none;
+        width: 300px;
+        padding: 0;
+    }
+    li {
+        padding: 10px;
+        border: 1px solid black;
+        margin: 5px 0;
+        background: lightgray;
+        cursor: move;
+    }
+    #updatedOrder {
+        margin-top: 20px;
+        font-weight: bold;
+    }
+</style>
+
+</head>
+<body>
+
+<h2>Simple Course List Application</h2>
+
+<ul id="courseList">
+    <li draggable="true">Computer Networks</li>
+    <li draggable="true">DBMS</li>
+    <li draggable="true">Operating Systems</li>
+    <li draggable="true">Web Development</li>
+    <li draggable="true">Data Structures</li>
+</ul>
+
+<div id="updatedOrder"></div>
+
+<script>
+    const list = document.getElementById("courseList");
+    let draggedItem = null;
+
+    list.addEventListener("dragstart", (e) => {
+        draggedItem = e.target;
+        setTimeout(() => e.target.style.display = "none", 0);
+    });
+
+    list.addEventListener("dragend", (e) => {
+        setTimeout(() => e.target.style.display = "block", 0);
+        draggedItem = null;
+        displayOrder();
+    });
+
+    list.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        const element = Array.from(list.children).find(
+            (child) => e.clientY <= child.offsetTop + child.offsetHeight / 2
+        );
+        list.insertBefore(draggedItem, element);
+    });
+
+    function displayOrder() {
+        const items = Array.from(list.children).map(item => item.textContent);
+        document.getElementById("updatedOrder").innerHTML =
+            "Updated Order: " + items.join(", ");
+    }
+</script>
+
+</body>
+</html>
